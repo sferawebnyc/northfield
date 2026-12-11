@@ -31,7 +31,8 @@ nav span{font-size:14px;opacity:.8}
 .btn.p{background:var(--ember);color:#fff}
 .btn.s{border:1.5px solid rgba(255,255,255,.55);color:#fff}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.note{font-size:13px;opacity:.75;margin-top:12px}
+.note{font-size:14px;opacity:.85;margin-top:12px}
+.pw{font-family:ui-monospace,Menlo,monospace;background:rgba(255,255,255,.14);padding:2px 8px;border-radius:4px;font-weight:600;letter-spacing:.02em}
 .browser{background:#e3e6e2;border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
 .browser i{display:flex;gap:6px;padding:10px 14px;background:#d6dbd4}
 .browser i::before,.browser i::after,.browser i b{content:"";width:10px;height:10px;border-radius:50%;background:#aab3a8}
@@ -80,10 +81,10 @@ footer a{color:#fff;font-weight:600}
         <h1>A coffee gear store, built out on Shopify Horizon</h1>
         <p>Four custom sections, an Ajax cart that talks to the theme, a 20-product catalog and a field-journal design system, all for a made-up brand.</p>
         <div class="btns">
-          <a class="btn p" href="https://github.com/sferawebnyc/northfield">View the code on GitHub</a>
-          <a class="btn s" href="https://northfield-supply-co-xtqgv4nm.myshopify.com/">Visit the store</a>
+          <a class="btn p" href="https://github.com/sferawebnyc/northfield" target="_blank" rel="noopener">View the code on GitHub</a>
+          <a class="btn s" href="https://northfield-supply-co-xtqgv4nm.myshopify.com/" target="_blank" rel="noopener">Visit the store</a>
         </div>
-        <div class="note">The store is a development store, so it asks for a password.</div>
+        <div class="note">The store is a development store. Enter the password <strong class="pw">ohsont</strong> to view it.</div>
       </div>
       <div class="browser"><i><b></b></i><div class="crop"><img src="img/home-hero.jpg" alt="Northfield home page with a deep green hero and kettle photo"></div></div>
     </div>
@@ -133,7 +134,7 @@ footer a{color:#fff;font-weight:600}
 
 <footer>
   <div class="wrap">
-    <span>Demo by <a href="https://stanleyfelix.com">Stan Felix</a></span>
+    <span>Demo by <a href="https://stanleyfelix.com" target="_blank" rel="noopener">Stan Felix</a></span>
     <span>Northfield Supply Co. is fictional. Products and images are sample data.</span>
   </div>
 </footer>
