@@ -53,4 +53,4 @@ Notes:
 
 ## Credits
 
-Demo by [Stan Felix](https://stanleyfelix.com). Built on Shopify Horizon. Product names, images and copy are fictional.
+Designed and built by [Stan Felix](https://stanleyfelix.com) ([@sferawebnyc](https://github.com/sferawebnyc)). Built on Shopify Horizon. Product names, images and copy are fictional.
