@@ -1,0 +1,11 @@
+{
+  "_note": "Added to Horizon's footer-utilities section (max_blocks raised to 4 and 'text' added to its allowed blocks)",
+  "nf_credit": {
+    "type": "text",
+    "settings": {
+      "text": "<p>Demo by <a href=\"https://stanleyfelix.com\" title=\"Stan Felix\">Stan Felix</a></p>",
+      "width": "fit-content"
+    }
+  },
+  "footer_background_color": "#e9ede6"
+}

@@ -1,0 +1,243 @@
+{
+  "sections": {
+    "nfj_hero": {
+      "type": "nf-hero",
+      "settings": {
+        "heading": "Brew like you mean it.",
+        "subheading": "<p>Field-tested kettles, brewers and grinders for people who take the morning cup seriously.</p>",
+        "primary_label": "Shop the kit",
+        "primary_link": "shopify://collections/all",
+        "secondary_label": "Read the brew guide",
+        "secondary_link": "/#brew-guide",
+        "background": "#1f3d2b",
+        "text_color": "#f4f6f1"
+      },
+      "blocks": {
+        "t1": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/nf-field-kettle.png",
+            "caption": "The Field Kettle",
+            "link": "shopify://products/field-kettle"
+          }
+        },
+        "t2": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/nf-ceramic-dripper-sage.png",
+            "caption": "Pour-over brewers",
+            "link": "shopify://collections/brewers"
+          }
+        },
+        "t3": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/nf-house-blend.png",
+            "caption": "Fresh-roasted coffee",
+            "link": "shopify://collections/coffee"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3"
+      ]
+    },
+    "nfj_panels": {
+      "type": "nf-collection-panels",
+      "settings": {
+        "heading": "Shop the field kit",
+        "link_label": "See everything"
+      },
+      "blocks": {
+        "p1": {
+          "type": "panel",
+          "settings": {
+            "collection": "kettles",
+            "background": "#1f3d2b",
+            "text_color": "#ffffff"
+          }
+        },
+        "p2": {
+          "type": "panel",
+          "settings": {
+            "collection": "brewers",
+            "background": "#e0592a",
+            "text_color": "#ffffff"
+          }
+        },
+        "p3": {
+          "type": "panel",
+          "settings": {
+            "collection": "grinders",
+            "background": "#2a2c2b",
+            "text_color": "#ffffff"
+          }
+        },
+        "p4": {
+          "type": "panel",
+          "settings": {
+            "collection": "coffee",
+            "background": "#c47f5e",
+            "text_color": "#14110f"
+          }
+        },
+        "p5": {
+          "type": "panel",
+          "settings": {
+            "collection": "drinkware",
+            "background": "#3f6a80",
+            "text_color": "#ffffff"
+          }
+        },
+        "p6": {
+          "type": "panel",
+          "settings": {
+            "collection": "accessories",
+            "background": "#e9ede6",
+            "text_color": "#14110f"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6"
+      ]
+    },
+    "nf_featured_product": {
+      "type": "nf-featured-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "sale_label": "Launch price"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Gooseneck pour, a 1 °C temperature hold and a matte steel body that lives on the counter. Boils in under four minutes.</p>"
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "quantity": {
+          "type": "quantity",
+          "settings": {
+            "label": "Quantity"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "add_label": "Add to cart",
+            "added_label": "Added",
+            "soldout_label": "Sold out"
+          }
+        },
+        "shipping_bar": {
+          "type": "shipping_bar",
+          "settings": {
+            "threshold": 150,
+            "message_progress": "You are [amount] away from free shipping",
+            "message_done": "You have unlocked free shipping"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "text",
+        "variant_picker",
+        "quantity",
+        "buy_buttons",
+        "shipping_bar"
+      ],
+      "settings": {
+        "product": "field-kettle",
+        "color_scheme": "scheme-1",
+        "media_position": "left",
+        "show_link": true,
+        "link_label": "View full details",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "nfj_guide": {
+      "type": "nf-brew-guide",
+      "settings": {
+        "heading": "The Northfield pour-over",
+        "text": "<p>One cup, four moves, about three minutes. This is how we brew every morning.</p>",
+        "product": "pour-over-set",
+        "background": "#e9ede6"
+      },
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "value": "20 g",
+            "title": "Weigh your coffee",
+            "body": "<p>Grind it medium-fine, about the size of table salt.</p>"
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "value": "94 °C",
+            "title": "Heat the water",
+            "body": "<p>Just off the boil. The Field Kettle holds it there for an hour.</p>"
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "value": "40 g",
+            "title": "Let it bloom",
+            "body": "<p>Pour twice the coffee's weight and wait 30 seconds while it degasses.</p>"
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "value": "320 g",
+            "title": "Pour in slow circles",
+            "body": "<p>Finish pouring by 2:30 and let it drain. That's a 1:16 cup.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    "product_list_fa6P9H": {
+      "type": "product-list",
+      "settings": {
+        "collection": "all",
+        "max_products": 8,
+        "columns": 4
+      },
+      "_note": "Horizon's stock product-list section; full block config omitted"
+    }
+  },
+  "order": [
+    "nfj_hero",
+    "nfj_panels",
+    "nf_featured_product",
+    "nfj_guide",
+    "product_list_fa6P9H"
+  ]
+}

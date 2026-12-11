@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northfield Supply Co. Shopify demo</title>
+<meta name="claude:search" content="A case-study page for a demo Shopify storefront built on the Horizon theme for a fictional coffee gear brand. It shows screenshots of the home page, product page and mobile view, lists the custom sections, cart integration and catalog tooling, and links to the code. Deep forest green and ember orange, like a field journal; a portfolio or project showcase.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--forest:#1f3d2b;--ember:#e0592a;
+--bg:light-dark(#ffffff,#101511);--ink:light-dark(#14110f,#e9ede6);
+--wash:light-dark(#e9ede6,#18211b);--line:light-dark(#c9d3c4,#2c3a30);--muted:light-dark(#4a524c,#a9b5ab)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;width:100%;height:auto}
+h1,h2,h3{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.05;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,4vw,48px)}
+header.top{background:var(--forest);color:#f3f5f1}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px;flex-wrap:wrap}
+nav b{font-family:Archivo,sans-serif;font-size:18px;letter-spacing:-.01em}
+nav span{font-size:14px;opacity:.8}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(32px,6vw,80px) clamp(48px,7vw,96px)}
+.hero h1{font-size:clamp(38px,5.4vw,64px)}
+.hero p{font-size:17px;max-width:44ch;opacity:.9;margin:20px 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:6px;font-weight:600;text-decoration:none;font-size:16px}
+.btn.p{background:var(--ember);color:#fff}
+.btn.s{border:1.5px solid rgba(255,255,255,.55);color:#fff}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.note{font-size:13px;opacity:.75;margin-top:12px}
+.browser{background:#e3e6e2;border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.browser i{display:flex;gap:6px;padding:10px 14px;background:#d6dbd4}
+.browser i::before,.browser i::after,.browser i b{content:"";width:10px;height:10px;border-radius:50%;background:#aab3a8}
+.browser .crop{aspect-ratio:1440/900;overflow:hidden}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.2)}
+.stats div{padding:22px 0}
+.stats strong{display:block;font-family:Archivo,sans-serif;font-size:clamp(32px,4vw,48px);color:var(--ember);line-height:1}
+.stats span{font-size:14px;opacity:.85}
+section{padding-block:clamp(56px,8vw,104px)}
+section.wash{background:var(--wash)}
+.head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 56px;margin-bottom:40px;align-items:end}
+.head h2{font-size:clamp(30px,3.6vw,44px)}
+.head p{margin:0;color:var(--muted);max-width:60ch}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.feats div{background:var(--bg);padding:26px 24px}
+.feats h3{font-size:20px;margin-bottom:8px}
+.feats p{margin:0;color:var(--muted);font-size:15.5px}
+.feats code{font-size:13.5px;background:var(--wash);padding:1px 5px;border-radius:4px}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.42fr);gap:clamp(16px,2.5vw,32px);align-items:start}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+.shot{border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.shot .crop{aspect-ratio:1440/1300;overflow:hidden}
+.phone{border:8px solid #14110f;border-radius:28px;overflow:hidden;background:#14110f}
+.phone .crop{aspect-ratio:390/800;overflow:hidden;border-radius:20px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px;counter-reset:s;padding:0;margin:0;list-style:none}
+.steps li{counter-increment:s;border-top:2px solid var(--forest);padding-top:16px}
+:root[data-theme=dark] .steps li{border-color:var(--ember)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .steps li{border-color:var(--ember)}}
+.steps li::before{content:counter(s);font-family:Archivo,sans-serif;font-size:34px;color:var(--ember);display:block;line-height:1;margin-bottom:10px}
+.steps b{display:block;margin-bottom:4px}
+.steps span{color:var(--muted);font-size:15px}
+footer{background:var(--forest);color:#e9ede6;padding-block:40px;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:#fff;font-weight:600}
+@media(max-width:860px){.hero,.head{grid-template-columns:minmax(0,1fr)}.shots{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.shots figure:last-child{grid-column:1/-1;max-width:260px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.shots{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <nav><b>Northfield Supply Co.</b><span>A Shopify build demo by Stan Felix</span></nav>
+    <div class="hero">
+      <div>
+        <h1>A coffee gear store, built out on Shopify Horizon</h1>
+        <p>Four custom sections, an Ajax cart that talks to the theme, a 20-product catalog and a field-journal design system, all for a made-up brand.</p>
+        <div class="btns">
+          <a class="btn p" href="https://github.com/sferawebnyc/northfield">View the code on GitHub</a>
+          <a class="btn s" href="https://northfield-supply-co-xtqgv4nm.myshopify.com/">Visit the store</a>
+        </div>
+        <div class="note">The store is a development store, so it asks for a password.</div>
+      </div>
+      <div class="browser"><i><b></b></i><div class="crop"><img src="img/home-hero.jpg" alt="Northfield home page with a deep green hero and kettle photo"></div></div>
+    </div>
+    <div class="stats">
+      <div><strong>20</strong><span>products</span></div>
+      <div><strong>43</strong><span>variants</span></div>
+      <div><strong>6</strong><span>smart collections</span></div>
+      <div><strong>4</strong><span>custom sections</span></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <h2>What's in the build</h2>
+      <p>Everything is editable from the theme editor. The code lives beside Horizon's own files under an <code>nf-</code> prefix so theme updates don't collide with it.</p>
+    </div>
+    <div class="feats" id="feats"></div>
+  </div>
+</section>
+
+<section class="wash">
+  <div class="wrap">
+    <div class="head">
+      <h2>The storefront</h2>
+      <p>Home page panels by category, a featured kettle with live add-to-cart, a three-step brew guide, and Horizon's product page in the new palette.</p>
+    </div>
+    <div class="shots">
+      <figure><div class="shot"><div class="crop"><img src="img/home-panels.jpg" alt="Collection panels in green, charcoal, blue and clay" loading="lazy"></div></div><figcaption>Collection panels, one color per category</figcaption></figure>
+      <figure><div class="shot"><div class="crop"><img src="img/home-product-guide.jpg" alt="Featured kettle section with free-shipping bar, and brew guide" loading="lazy"></div></div><figcaption>Featured kettle with free-shipping bar</figcaption></figure>
+      <figure><div class="phone"><div class="crop"><img src="img/mobile-top.jpg" alt="Northfield home page on a phone" loading="lazy"></div></div><figcaption>Mobile</figcaption></figure>
+    </div>
+    <figure style="margin-top:32px"><div class="shot"><div class="crop" style="aspect-ratio:1440/900"><img src="img/product-page.jpg" alt="Field Kettle product page with variant pills and orange add-to-cart button" loading="lazy"></div></div><figcaption>Product page on Horizon's template, restyled through theme settings</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <h2>How it was put together</h2>
+      <p>The whole store went from an empty partner development store to a published theme in these steps.</p>
+    </div>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Demo by <a href="https://stanleyfelix.com">Stan Felix</a></span>
+    <span>Northfield Supply Co. is fictional. Products and images are sample data.</span>
+  </div>
+</footer>
+
+<script>
+{
+  const feats = [
+    ['Featured kettle section', 'Product picker, variant pills, price and gallery, with every label and color set in the theme editor.'],
+    ['Ajax add-to-cart', 'Posts to <code>/cart/add.js</code>, then fires Horizon’s <code>CartLinesUpdateEvent</code> so the cart drawer and count refresh on their own.'],
+    ['Free-shipping bar', 'Reads the live cart from <code>/cart.js</code> and fills toward a threshold the merchant sets.'],
+    ['Journal hero and panels', 'A full-bleed green hero and category panels that link to six smart collections by product type.'],
+    ['Brew guide', 'Three steps with measures set large in the accent color, built from section blocks.'],
+    ['Catalog generator', 'A Python script that draws 33 product images and writes the import CSV with taxonomy categories, barcodes, costs and SEO fields.'],
+    ['Design contract', '<code>DESIGN.md</code> pins the palette, type, spacing and components so later edits stay on brand.'],
+    ['Footer credit', 'A text block added to Horizon’s footer utilities, after raising its block limit from 3 to 4.']
+  ];
+  document.getElementById('feats').innerHTML = feats.map(([h, p]) => `<div><h3>${h}</h3><p>${p}</p></div>`).join('');
+  const steps = [
+    ['Catalog', 'Generated 20 products and 43 variants, hosted images in Shopify Files, imported by CSV.'],
+    ['Collections', 'Created six smart collections by product type and published them.'],
+    ['Sections', 'Wrote four OS 2.0 sections and the cart script against Horizon’s events.'],
+    ['Design', 'Restyled the theme into the field-journal look: forest green, ember, Archivo.'],
+    ['Publish', 'Checked desktop and mobile screenshots, then published the theme.']
+  ];
+  document.getElementById('steps').innerHTML = steps.map(([b, s]) => `<li><b>${b}</b><span>${s}</span></li>`).join('');
+}
+</script>
+</body>
+</html>

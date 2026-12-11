@@ -1,0 +1,158 @@
+{%- comment -%}
+  Northfield featured product: a self-contained Online Store 2.0 section.
+  Blocks: title, price, text, variant picker, quantity, buy button, free-shipping bar.
+  Add to cart runs through the Ajax Cart API and Horizon's cart events, so the
+  cart drawer, cart bubble and shipping bar all update without a reload.
+{%- endcomment -%}
+{{ 'nf-featured-product.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'nf-free-shipping-bar.js' | asset_url }}" type="module"></script>
+
+{%- assign product = section.settings.product -%}
+{%- assign variant = product.selected_or_first_available_variant -%}
+{%- assign form_id = 'NfProductForm-' | append: section.id -%}
+
+<div
+  class="nf-fp color-{{ section.settings.color_scheme }}"
+  data-nf-section
+  data-money-format="{{ shop.money_format | escape }}"
+  style="--nf-pad-top: {{ section.settings.padding_top }}px; --nf-pad-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="nf-fp__grid{% if section.settings.media_position == 'right' %} nf-fp__grid--reverse{% endif %}">
+    <div class="nf-fp__media">
+      {%- if product.featured_media -%}
+        {{ product.featured_media | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 50vw, 100vw', widths: '500, 800, 1100, 1400', class: 'nf-fp__image', data-nf-image: '' }}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'nf-fp__image' }}
+      {%- endif -%}
+    </div>
+
+    <div class="nf-fp__info">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'title' -%}
+            <h2 class="nf-fp__title" {{ block.shopify_attributes }}>{{ product.title | default: 'Your product' | escape }}</h2>
+
+          {%- when 'price' -%}
+            <div class="nf-fp__price" {{ block.shopify_attributes }}>
+              <span data-nf-price>{{ variant.price | money }}</span>
+              <s data-nf-compare {% unless variant.compare_at_price > variant.price %}hidden{% endunless %}>{{ variant.compare_at_price | money }}</s>
+              <span class="nf-fp__badge" data-nf-badge {% unless variant.compare_at_price > variant.price %}hidden{% endunless %}>{{ block.settings.sale_label | escape }}</span>
+            </div>
+
+          {%- when 'text' -%}
+            <div class="nf-fp__text rte" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+
+          {%- when 'variant_picker' -%}
+            {%- unless product.has_only_default_variant -%}
+              <div class="nf-fp__variants" {{ block.shopify_attributes }}>
+                {%- for option in product.options_with_values -%}
+                  <fieldset class="nf-fp__option">
+                    <legend>{{ option.name | escape }}</legend>
+                    {%- for value in option.values -%}
+                      {%- capture input_id -%}{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}{%- endcapture -%}
+                      <input type="radio" id="{{ input_id }}" name="{{ section.id }}-option-{{ option.position }}" value="{{ value | escape }}" {% if option.selected_value == value %}checked{% endif %}>
+                      <label for="{{ input_id }}">{{ value | escape }}</label>
+                    {%- endfor -%}
+                  </fieldset>
+                {%- endfor -%}
+              </div>
+            {%- endunless -%}
+
+          {%- when 'quantity' -%}
+            <label class="nf-fp__qty" {{ block.shopify_attributes }}>
+              <span>{{ block.settings.label | escape }}</span>
+              <input type="number" name="quantity" min="1" value="1" form="{{ form_id }}">
+            </label>
+
+          {%- when 'buy_buttons' -%}
+            <div {{ block.shopify_attributes }}>
+              {%- form 'product', product, id: form_id, class: 'nf-fp__form', data-nf-ajax-add: '' -%}
+                <input type="hidden" name="id" value="{{ variant.id }}" data-nf-variant-id>
+                <button
+                  type="submit"
+                  class="button nf-fp__add"
+                  data-label-add="{{ block.settings.add_label | escape }}"
+                  data-label-added="{{ block.settings.added_label | escape }}"
+                  data-label-soldout="{{ block.settings.soldout_label | escape }}"
+                  {% unless variant.available %}disabled{% endunless %}
+                >
+                  {%- if variant.available -%}{{ block.settings.add_label | escape }}{%- else -%}{{ block.settings.soldout_label | escape }}{%- endif -%}
+                </button>
+                <p class="nf-fp__error" role="alert" hidden></p>
+              {%- endform -%}
+            </div>
+
+          {%- when 'shipping_bar' -%}
+            <div {{ block.shopify_attributes }}>
+              {%- render 'nf-free-shipping-bar',
+                threshold: block.settings.threshold,
+                message_progress: block.settings.message_progress,
+                message_done: block.settings.message_done
+              -%}
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+
+      {%- if product and section.settings.show_link -%}
+        <a class="nf-fp__link" href="{{ product.url }}">{{ section.settings.link_label | escape }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if product -%}
+    <script type="application/json" data-nf-variants>
+      {{ product.variants | json }}
+    </script>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Featured kettle",
+  "class": "nf-featured-product-section",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    {
+      "type": "select", "id": "media_position", "label": "Image position", "default": "left",
+      "options": [ { "value": "left", "label": "Left" }, { "value": "right", "label": "Right" } ]
+    },
+    { "type": "checkbox", "id": "show_link", "label": "Show product page link", "default": true },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "View full details" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    { "type": "title", "name": "Title", "limit": 1 },
+    { "type": "price", "name": "Price", "limit": 1, "settings": [ { "type": "text", "id": "sale_label", "label": "Sale badge", "default": "Sale" } ] },
+    { "type": "text", "name": "Text", "settings": [ { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Tell customers why this product is worth it.</p>" } ] },
+    { "type": "variant_picker", "name": "Variant picker", "limit": 1 },
+    { "type": "quantity", "name": "Quantity", "limit": 1, "settings": [ { "type": "text", "id": "label", "label": "Label", "default": "Quantity" } ] },
+    {
+      "type": "buy_buttons", "name": "Buy button", "limit": 1,
+      "settings": [
+        { "type": "text", "id": "add_label", "label": "Add to cart label", "default": "Add to cart" },
+        { "type": "text", "id": "added_label", "label": "Added label", "default": "Added" },
+        { "type": "text", "id": "soldout_label", "label": "Sold out label", "default": "Sold out" }
+      ]
+    },
+    {
+      "type": "shipping_bar", "name": "Free shipping bar", "limit": 1,
+      "settings": [
+        { "type": "number", "id": "threshold", "label": "Free shipping threshold (store currency)", "default": 150 },
+        { "type": "text", "id": "message_progress", "label": "Progress message", "info": "[amount] is replaced by the amount left", "default": "You're [amount] away from free shipping" },
+        { "type": "text", "id": "message_done", "label": "Unlocked message", "default": "You've unlocked free shipping" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured kettle",
+      "blocks": [
+        { "type": "title" }, { "type": "price" }, { "type": "text" }, { "type": "variant_picker" },
+        { "type": "quantity" }, { "type": "buy_buttons" }, { "type": "shipping_bar" }
+      ]
+    }
+  ]
+}
+{% endschema %}

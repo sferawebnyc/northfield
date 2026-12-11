@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify featured product preview</title>
+<meta name="claude:search" content="A working preview of a custom Shopify Online Store 2.0 featured-product section for a sample kettle store. Pick variants, add to a mock cart and watch the free-shipping progress bar fill, toggle theme-editor settings, and read the Liquid, schema and JavaScript source. Looks like a live product page on a storefront.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1511);--ink:light-dark(#14110f,#eef0ec);--muted:light-dark(#5b605c,#a3aaa4);--line:light-dark(#e3e6e2,#26302a);--green:#1f3d2b;--orange:#e0592a;--ok:#2f8f5b;--panel:light-dark(#f4f6f3,#161e19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+button,input,select{font:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.bar{background:var(--green);color:#f4f1ea;font-size:14px;text-align:center;padding:8px 16px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;min-height:64px;flex-wrap:wrap}
+.logo{font:800 22px Archivo,sans-serif;letter-spacing:-.02em}
+nav{display:flex;gap:20px;flex:1;flex-wrap:wrap;color:var(--muted);font-size:15px}
+.cartbtn{border:1px solid var(--line);background:none;color:inherit;border-radius:99px;padding:8px 16px;min-height:44px;cursor:pointer}
+.cartbtn b{background:var(--orange);color:#fff;border-radius:99px;padding:0 8px;margin-left:6px;font-size:13px}
+
+.fp{padding:48px 0}
+.fp.s-accent{background:var(--green);color:#f4f1ea}
+.fp.s-dark{background:#121212;color:#f2f2f2}
+.fp .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}
+.fp.rev .media{order:2}
+.media{background:linear-gradient(160deg,#e9ede6,#cfd8cc);border-radius:12px;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden}
+.fp.s-dark .media,.fp.s-accent .media{background:linear-gradient(160deg,#2b4a37,#18291f)}
+.media svg{width:86%;height:auto}
+.info{display:grid;gap:20px}
+.kicker{font-size:14px;color:inherit;opacity:.7}
+.info h2{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em}
+.price{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;font-size:22px;font-weight:600}
+.price s{opacity:.55;font-weight:400;font-size:18px}
+.badge{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--orange);color:#fff;font-weight:500}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+legend{font-weight:600;margin-bottom:8px;font-size:15px}
+legend span{font-weight:400;opacity:.7}
+fieldset input{position:absolute;opacity:0;pointer-events:none}
+fieldset label{padding:8px 16px;border:1px solid currentColor;border-radius:99px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:8px;font-size:15px;opacity:.85}
+fieldset input:checked+label{background:var(--orange);border-color:var(--orange);color:#fff;opacity:1}
+fieldset input:focus-visible+label{outline:2px solid var(--orange);outline-offset:2px}
+fieldset label.na{text-decoration:line-through;opacity:.45}
+.dot{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.2)}
+.row{display:flex;gap:12px;align-items:end;flex-wrap:wrap}
+.qty{display:grid;gap:6px;font-size:15px;font-weight:600}
+.qty input{width:96px;font-size:16px;padding:10px;min-height:52px;border:1px solid currentColor;border-radius:6px;background:transparent;color:inherit}
+.add{flex:1;min-width:180px;min-height:52px;border:0;border-radius:6px;background:var(--orange);color:#fff;font-weight:600;font-size:16px;cursor:pointer}
+.add:disabled{opacity:.5;cursor:not-allowed}
+.add:focus-visible,.cartbtn:focus-visible,.tabs button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.fsb{padding:16px;border-radius:10px;background:rgba(127,127,127,.12)}
+.fsb p{margin:0 0 10px;font-size:15px}
+.track{height:10px;border-radius:99px;background:rgba(127,127,127,.28);overflow:hidden}
+.fill{height:100%;background:var(--orange);transition:width .5s ease}
+.fsb.done .fill{background:var(--ok)}
+.copy{opacity:.8;margin:0}
+
+.editor{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:32px 0}
+.editor .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px}
+.editor h3{font-size:22px;margin-bottom:6px}
+.editor p{margin:0;color:var(--muted)}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:16px}
+.ctrls label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.ctrls select,.ctrls input{font-size:16px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.log{margin-top:16px;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-height:44px;color:var(--muted)}
+
+.cart{position:fixed;inset:0 0 0 auto;width:min(380px,100%);background:var(--bg);border-left:1px solid var(--line);box-shadow:-20px 0 40px rgba(0,0,0,.15);transform:translateX(100%);transition:transform .3s ease;z-index:10;display:flex;flex-direction:column}
+.cart.open{transform:none}
+.cart header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px}
+.cart ul{list-style:none;margin:0;padding:0 20px;flex:1;overflow:auto}
+.cart li{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.cart li small{display:block;color:var(--muted)}
+.cart .foot{padding:20px;display:grid;gap:12px;border-top:1px solid var(--line)}
+.cart .tot{display:flex;justify-content:space-between;font-weight:600;font-size:18px}
+.x{background:none;border:0;color:inherit;font-size:26px;min-width:44px;min-height:44px;cursor:pointer}
+.rm{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0;font-size:13px}
+
+.code{padding:48px 0}
+.code h3{font-size:28px;margin-bottom:6px}
+.code>.wrap>p{color:var(--muted);margin:0 0 20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:1px solid var(--line);background:none;color:inherit;border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:14px}
+.tabs button[aria-selected=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.cbox{position:relative}
+.cbox pre{background:#0f1511;color:#dfe7e0;border-radius:10px;padding:20px;margin:0;max-height:520px;font:13px/1.55 ui-monospace,Menlo,monospace}
+.cp{position:absolute;top:10px;right:10px;background:#2b4a37;color:#fff;border:0;border-radius:6px;padding:8px 12px;min-height:36px;cursor:pointer;font-size:13px}
+footer{background:var(--green);color:#cfd8cc;padding:28px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.note{font-size:13px;color:var(--muted);margin-top:16px}
+@media(max-width:800px){.fp .grid,.editor .grid{grid-template-columns:minmax(0,1fr);gap:28px}.fp.rev .media{order:0}}
+@media(prefers-reduced-motion:reduce){.fill,.cart{transition:none}}
+</style>
+</head>
+<body>
+<div class="bar" id="topbar">Free shipping on orders over $150</div>
+<header><div class="wrap">
+  <div class="logo">Northfield</div>
+  <nav><span>Kettles</span><span>Brewers</span><span>Grinders</span><span>Journal</span></nav>
+  <button class="cartbtn" id="openCart" type="button">Cart <b id="count">1</b></button>
+</div></header>
+
+<section class="fp s-light" id="fp">
+  <div class="wrap grid">
+    <div class="media" id="media"></div>
+    <div class="info">
+      <div class="kicker">Featured product</div>
+      <h2>The Field Kettle</h2>
+      <div class="price" id="price"></div>
+      <p class="copy">Gooseneck pour, a 1 °C temperature hold and a matte steel body that lives on the counter. Boils in under four minutes.</p>
+      <fieldset id="opt0"><legend>Finish <span id="opt0v"></span></legend></fieldset>
+      <fieldset id="opt1"><legend>Capacity <span id="opt1v"></span></legend></fieldset>
+      <form class="row" id="form">
+        <label class="qty">Quantity<input type="number" id="qty" name="quantity" min="1" max="9" value="1"></label>
+        <button class="add" id="add" type="submit">Add to cart</button>
+      </form>
+      <div class="fsb" id="fsb" role="group" aria-label="Free shipping progress">
+        <p id="fsbMsg" aria-live="polite"></p>
+        <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="track"><div class="fill" id="fill"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="editor">
+  <div class="wrap grid">
+    <div>
+      <h3>Theme editor settings</h3>
+      <p>These are the section's schema settings. In Shopify the merchant changes them in the theme customizer without touching code. Try them here.</p>
+    </div>
+    <div>
+      <div class="ctrls">
+        <label>Color scheme<select id="scheme"><option value="light">Light</option><option value="accent">Accent</option><option value="dark">Dark</option></select></label>
+        <label>Image position<select id="pos"><option value="left">Left</option><option value="right">Right</option></select></label>
+        <label>Free shipping threshold ($)<input type="number" id="thr" value="150" min="10" step="5"></label>
+      </div>
+      <div class="log" id="log">Ajax Cart API calls appear here.</div>
+    </div>
+  </div>
+</section>
+
+<section class="code">
+  <div class="wrap">
+    <h3>The theme files behind it</h3>
+    <p>Five files drop straight into any Online Store 2.0 theme (Dawn or a custom build). No app required.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="cbox"><button class="cp" id="cp" type="button">Copy</button><pre><code id="codeView"></code></pre></div>
+    <p class="note">Sample store, product and prices are made up for this preview. The cart is simulated in the page; on a real store the same JavaScript calls /cart/add.js and /cart.js.</p>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Northfield · sample storefront</span><span>Built as a custom Liquid section</span></div></footer>
+
+<aside class="cart" id="cart" aria-label="Cart" aria-hidden="true">
+  <header><h3>Your cart</h3><button class="x" id="closeCart" type="button" aria-label="Close cart">×</button></header>
+  <ul id="lines"></ul>
+  <div class="foot">
+    <div class="fsb" id="fsb2"><p id="fsbMsg2"></p><div class="track"><div class="fill" id="fill2"></div></div></div>
+    <div class="tot"><span>Subtotal</span><span id="sub"></span></div>
+    <button class="add" type="button" id="checkout">Check out</button>
+  </div>
+</aside>
+
+<script type="application/json" id="files">[{"name": "sections/featured-product.liquid", "body": "{%- comment -%}\n  Featured product (Online Store 2.0 section)\n  - Merchant picks any product in the theme editor\n  - Blocks: title, price, variant picker, quantity, buy buttons, rich text, free-shipping bar\n  - Add to cart goes through the Ajax Cart API (assets/free-shipping-bar.js),\n    so the shipping bar updates without a page reload.\n{%- endcomment -%}\n\n{{ 'featured-product.css' | asset_url | stylesheet_tag }}\n<script src=\"{{ 'free-shipping-bar.js' | asset_url }}\" defer><\/script>\n\n{%- assign product = section.settings.product -%}\n{%- assign variant = product.selected_or_first_available_variant -%}\n{%- assign form_id = 'FeaturedProductForm-' | append: section.id -%}\n\n<section\n  class=\"fp color-{{ section.settings.color_scheme }}\"\n  id=\"FeaturedProduct-{{ section.id }}\"\n  style=\"--fp-pad-top: {{ section.settings.padding_top }}px; --fp-pad-bottom: {{ section.settings.padding_bottom }}px;\"\n>\n  <div class=\"fp__grid page-width{% if section.settings.media_position == 'right' %} fp__grid--reverse{% endif %}\">\n    <div class=\"fp__media\">\n      {%- if product.featured_media -%}\n        {{ product.featured_media | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', widths: '400, 600, 800, 1200', class: 'fp__image' }}\n      {%- else -%}\n        {{ 'product-1' | placeholder_svg_tag: 'fp__image fp__image--placeholder' }}\n      {%- endif -%}\n    <\/div>\n\n    <div class=\"fp__info\">\n      {%- for block in section.blocks -%}\n        {%- case block.type -%}\n          {%- when 'title' -%}\n            <h2 class=\"fp__title\" {{ block.shopify_attributes }}>\n              {{ product.title | default: 'Your product name' | escape }}\n            <\/h2>\n\n          {%- when 'price' -%}\n            <div class=\"fp__price\" data-fp-price {{ block.shopify_attributes }}>\n              <span class=\"fp__price-current\">{{ variant.price | money }}<\/span>\n              {%- if variant.compare_at_price > variant.price -%}\n                <s class=\"fp__price-compare\">{{ variant.compare_at_price | money }}<\/s>\n                <span class=\"fp__badge\">{{ block.settings.sale_label | escape }}<\/span>\n              {%- endif -%}\n            <\/div>\n\n          {%- when 'variant_picker' -%}\n            {%- unless product.has_only_default_variant -%}\n              <div class=\"fp__variants\" {{ block.shopify_attributes }}>\n                {%- for option in product.options_with_values -%}\n                  <fieldset class=\"fp__option\">\n                    <legend>{{ option.name | escape }}<\/legend>\n                    {%- for value in option.values -%}\n                      <input\n                        type=\"radio\"\n                        id=\"{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}\"\n                        name=\"{{ option.name | escape }}\"\n                        value=\"{{ value | escape }}\"\n                        form=\"FeaturedProductForm-{{ section.id }}\"\n                        {% if option.selected_value == value %}checked{% endif %}\n                      >\n                      <label for=\"{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}\">{{ value | escape }}<\/label>\n                    {%- endfor -%}\n                  <\/fieldset>\n                {%- endfor -%}\n                <script type=\"application/json\" data-fp-variants>\n                  {{ product.variants | json }}\n                <\/script>\n              <\/div>\n            {%- endunless -%}\n\n          {%- when 'quantity' -%}\n            <label class=\"fp__qty\" {{ block.shopify_attributes }}>\n              <span>Quantity<\/span>\n              <input type=\"number\" name=\"quantity\" min=\"1\" value=\"1\" form=\"FeaturedProductForm-{{ section.id }}\">\n            <\/label>\n\n          {%- when 'buy_buttons' -%}\n            <div {{ block.shopify_attributes }}>\n              {%- form 'product', product, id: form_id, class: 'fp__form', data-ajax-add: '' -%}\n                <input type=\"hidden\" name=\"id\" value=\"{{ variant.id }}\" data-fp-variant-id>\n                <button type=\"submit\" class=\"fp__add button\" {% unless variant.available %}disabled{% endunless %}>\n                  {%- if variant.available -%}Add to cart{%- else -%}Sold out{%- endif -%}\n                <\/button>\n                {%- if block.settings.show_dynamic_checkout -%}\n                  {{ form | payment_button }}\n                {%- endif -%}\n              {%- endform -%}\n            <\/div>\n\n          {%- when 'text' -%}\n            <div class=\"fp__text rte\" {{ block.shopify_attributes }}>{{ block.settings.text }}<\/div>\n\n          {%- when 'shipping_bar' -%}\n            <div {{ block.shopify_attributes }}>\n              {%- render 'free-shipping-bar',\n                threshold: block.settings.threshold,\n                message_progress: block.settings.message_progress,\n                message_done: block.settings.message_done\n              -%}\n            <\/div>\n        {%- endcase -%}\n      {%- endfor -%}\n\n      {%- if product -%}\n        <a class=\"fp__link\" href=\"{{ product.url }}\">View full details<\/a>\n      {%- endif -%}\n    <\/div>\n  <\/div>\n<\/section>\n\n{% schema %}\n{\n  \"name\": \"Featured product\",\n  \"tag\": \"div\",\n  \"class\": \"section-featured-product\",\n  \"settings\": [\n    { \"type\": \"product\", \"id\": \"product\", \"label\": \"Product\" },\n    {\n      \"type\": \"select\",\n      \"id\": \"media_position\",\n      \"label\": \"Image position\",\n      \"default\": \"left\",\n      \"options\": [\n        { \"value\": \"left\", \"label\": \"Left\" },\n        { \"value\": \"right\", \"label\": \"Right\" }\n      ]\n    },\n    {\n      \"type\": \"select\",\n      \"id\": \"color_scheme\",\n      \"label\": \"Color scheme\",\n      \"default\": \"light\",\n      \"options\": [\n        { \"value\": \"light\", \"label\": \"Light\" },\n        { \"value\": \"accent\", \"label\": \"Accent\" },\n        { \"value\": \"dark\", \"label\": \"Dark\" }\n      ]\n    },\n    { \"type\": \"range\", \"id\": \"padding_top\", \"label\": \"Top padding\", \"min\": 0, \"max\": 100, \"step\": 4, \"unit\": \"px\", \"default\": 48 },\n    { \"type\": \"range\", \"id\": \"padding_bottom\", \"label\": \"Bottom padding\", \"min\": 0, \"max\": 100, \"step\": 4, \"unit\": \"px\", \"default\": 48 }\n  ],\n  \"blocks\": [\n    { \"type\": \"title\", \"name\": \"Title\", \"limit\": 1 },\n    {\n      \"type\": \"price\",\n      \"name\": \"Price\",\n      \"limit\": 1,\n      \"settings\": [\n        { \"type\": \"text\", \"id\": \"sale_label\", \"label\": \"Sale badge text\", \"default\": \"Sale\" }\n      ]\n    },\n    { \"type\": \"variant_picker\", \"name\": \"Variant picker\", \"limit\": 1 },\n    { \"type\": \"quantity\", \"name\": \"Quantity selector\", \"limit\": 1 },\n    {\n      \"type\": \"buy_buttons\",\n      \"name\": \"Buy buttons\",\n      \"limit\": 1,\n      \"settings\": [\n        { \"type\": \"checkbox\", \"id\": \"show_dynamic_checkout\", \"label\": \"Show dynamic checkout buttons\", \"default\": true }\n      ]\n    },\n    {\n      \"type\": \"text\",\n      \"name\": \"Text\",\n      \"settings\": [\n        { \"type\": \"richtext\", \"id\": \"text\", \"label\": \"Text\", \"default\": \"<p>Tell customers why this product is worth it.<\/p>\" }\n      ]\n    },\n    {\n      \"type\": \"shipping_bar\",\n      \"name\": \"Free shipping bar\",\n      \"limit\": 1,\n      \"settings\": [\n        { \"type\": \"number\", \"id\": \"threshold\", \"label\": \"Free shipping threshold (store currency)\", \"default\": 75 },\n        { \"type\": \"text\", \"id\": \"message_progress\", \"label\": \"Progress message\", \"info\": \"Use [amount] for the remaining amount\", \"default\": \"You're [amount] away from free shipping\" },\n        { \"type\": \"text\", \"id\": \"message_done\", \"label\": \"Unlocked message\", \"default\": \"You've unlocked free shipping\" }\n      ]\n    }\n  ],\n  \"presets\": [\n    {\n      \"name\": \"Featured product\",\n      \"blocks\": [\n        { \"type\": \"title\" },\n        { \"type\": \"price\" },\n        { \"type\": \"text\" },\n        { \"type\": \"variant_picker\" },\n        { \"type\": \"quantity\" },\n        { \"type\": \"buy_buttons\" },\n        { \"type\": \"shipping_bar\" }\n      ]\n    }\n  ]\n}\n{% endschema %}\n"}, {"name": "snippets/free-shipping-bar.liquid", "body": "{%- comment -%}\n  Free shipping progress bar.\n  Usage: {% render 'free-shipping-bar', threshold: 75, message_progress: '...', message_done: '...' %}\n  The threshold is set in the store's base currency; the JS converts it with\n  Shopify.currency.rate so it stays correct on multi-currency (Markets) storefronts.\n{%- endcomment -%}\n\n{%- assign threshold_cents = threshold | default: 75 | times: 100 -%}\n{%- assign remaining = threshold_cents | minus: cart.total_price -%}\n{%- assign pct = cart.total_price | times: 100 | divided_by: threshold_cents -%}\n{%- assign remaining_money = remaining | money -%}\n{%- if pct > 100 -%}{%- assign pct = 100 -%}{%- endif -%}\n\n<free-shipping-bar\n  class=\"fsb\"\n  data-threshold=\"{{ threshold_cents }}\"\n  data-money-format=\"{{ shop.money_format | escape }}\"\n  data-message-progress=\"{{ message_progress | escape }}\"\n  data-message-done=\"{{ message_done | escape }}\"\n>\n  <p class=\"fsb__msg\" aria-live=\"polite\">\n    {%- if remaining > 0 -%}\n      {{ message_progress | replace: '[amount]', remaining_money }}\n    {%- else -%}\n      {{ message_done }}\n    {%- endif -%}\n  <\/p>\n  <div class=\"fsb__track\" role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"{{ pct }}\">\n    <div class=\"fsb__fill\" style=\"width: {{ pct }}%\"><\/div>\n  <\/div>\n<\/free-shipping-bar>\n"}, {"name": "assets/free-shipping-bar.js", "body": "/*\n * Free shipping bar + Ajax add to cart\n * - <free-shipping-bar> reads /cart.js and redraws on every 'cart:updated' event\n * - Forms marked [data-ajax-add] post to /cart/add.js instead of reloading\n * - Variant radios swap the hidden variant id, price and button state\n * Uses only Shopify's public Ajax Cart API: no app or backend required.\n */\n(() => {\n  const root = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';\n  const rate = () => Number((window.Shopify && window.Shopify.currency && window.Shopify.currency.rate) || 1);\n\n  function formatMoney(cents, format = '${{amount}}') {\n    const value = (cents / 100).toFixed(2);\n    const [whole, dec] = value.split('.');\n    const withCommas = whole.replace(/\\B(?=(\\d{3})+(?!\\d))/g, ',');\n    return format\n      .replace(/\\{\\{\\s*amount_no_decimals\\s*\\}\\}/, withCommas)\n      .replace(/\\{\\{\\s*amount_with_comma_separator\\s*\\}\\}/, `${whole.replace(/\\B(?=(\\d{3})+(?!\\d))/g, '.')},${dec}`)\n      .replace(/\\{\\{\\s*amount\\s*\\}\\}/, `${withCommas}.${dec}`);\n  }\n\n  class FreeShippingBar extends HTMLElement {\n    connectedCallback() {\n      this.msg = this.querySelector('.fsb__msg');\n      this.track = this.querySelector('.fsb__track');\n      this.fill = this.querySelector('.fsb__fill');\n      this.onUpdate = (e) => this.render(e.detail && e.detail.cart);\n      document.addEventListener('cart:updated', this.onUpdate);\n      this.refresh();\n    }\n    disconnectedCallback() {\n      document.removeEventListener('cart:updated', this.onUpdate);\n    }\n    async refresh() {\n      try {\n        const res = await fetch(`${root}cart.js`, { headers: { Accept: 'application/json' } });\n        this.render(await res.json());\n      } catch (_) { /* keep the server-rendered state */ }\n    }\n    render(cart) {\n      if (!cart) return this.refresh();\n      const threshold = Math.round(Number(this.dataset.threshold) * rate());\n      const remaining = Math.max(threshold - cart.total_price, 0);\n      const pct = Math.min(100, Math.round((cart.total_price / threshold) * 100));\n      this.fill.style.width = `${pct}%`;\n      this.track.setAttribute('aria-valuenow', pct);\n      this.classList.toggle('is-complete', remaining === 0);\n      this.msg.textContent = remaining > 0\n        ? this.dataset.messageProgress.replace('[amount]', formatMoney(remaining, this.dataset.moneyFormat))\n        : this.dataset.messageDone;\n    }\n  }\n  if (!customElements.get('free-shipping-bar')) customElements.define('free-shipping-bar', FreeShippingBar);\n\n  // Ajax add to cart\n  document.addEventListener('submit', async (e) => {\n    const form = e.target.closest('form[data-ajax-add]');\n    if (!form) return;\n    e.preventDefault();\n    const button = form.querySelector('[type=\"submit\"]');\n    button.disabled = true;\n    button.setAttribute('aria-busy', 'true');\n    try {\n      const add = await fetch(`${root}cart/add.js`, {\n        method: 'POST',\n        headers: { Accept: 'application/json' },\n        body: new FormData(form),\n      });\n      if (!add.ok) throw new Error((await add.json()).description || 'Could not add to cart');\n      const cart = await (await fetch(`${root}cart.js`)).json();\n      document.dispatchEvent(new CustomEvent('cart:updated', { detail: { cart } }));\n      button.textContent = 'Added';\n      setTimeout(() => { button.textContent = 'Add to cart'; }, 1500);\n    } catch (err) {\n      button.textContent = err.message;\n    } finally {\n      button.disabled = false;\n      button.removeAttribute('aria-busy');\n    }\n  });\n\n  // Variant picker: match selected options to a variant\n  document.addEventListener('change', (e) => {\n    const section = e.target.closest('.fp');\n    if (!section || e.target.type !== 'radio') return;\n    const data = section.querySelector('[data-fp-variants]');\n    if (!data) return;\n    const variants = JSON.parse(data.textContent);\n    const selected = [...section.querySelectorAll('.fp__option')].map(\n      (fs) => fs.querySelector('input:checked').value\n    );\n    const variant = variants.find((v) => v.options.every((o, i) => o === selected[i]));\n    if (!variant) return;\n    section.querySelector('[data-fp-variant-id]').value = variant.id;\n    const price = section.querySelector('.fp__price-current');\n    if (price) price.textContent = formatMoney(variant.price, section.querySelector('free-shipping-bar')?.dataset.moneyFormat);\n    const btn = section.querySelector('.fp__add');\n    btn.disabled = !variant.available;\n    btn.textContent = variant.available ? 'Add to cart' : 'Sold out';\n  });\n})();\n"}, {"name": "assets/featured-product.css", "body": ".fp { padding: var(--fp-pad-top) 1.5rem var(--fp-pad-bottom); }\n.fp.color-light { background: #fff; color: #14110f; }\n.fp.color-accent { background: #1f3d2b; color: #f4f1ea; }\n.fp.color-dark { background: #121212; color: #f2f2f2; }\n.fp__grid { display: grid; gap: 3rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; max-width: 1200px; margin: 0 auto; }\n.fp__grid--reverse .fp__media { order: 2; }\n.fp__image { width: 100%; height: auto; border-radius: 8px; display: block; }\n.fp__info { display: grid; gap: 1.25rem; }\n.fp__title { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.05; margin: 0; }\n.fp__price { display: flex; gap: .75rem; align-items: baseline; font-size: 1.25rem; }\n.fp__price-compare { opacity: .6; }\n.fp__badge { font-size: .8rem; padding: .2rem .6rem; border-radius: 99px; background: #e0592a; color: #fff; }\n.fp__option { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }\n.fp__option legend { font-weight: 600; margin-bottom: .5rem; }\n.fp__option input { position: absolute; opacity: 0; }\n.fp__option label { padding: .6rem 1rem; border: 1px solid currentColor; border-radius: 99px; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; }\n.fp__option input:checked + label { background: #e0592a; border-color: #e0592a; color: #fff; }\n.fp__option input:focus-visible + label { outline: 2px solid #e0592a; outline-offset: 2px; }\n.fp__qty { display: grid; gap: .4rem; max-width: 8rem; }\n.fp__qty input { font-size: 16px; padding: .6rem; min-height: 44px; }\n.fp__add { width: 100%; min-height: 52px; font-size: 1rem; border: 0; border-radius: 6px; background: #e0592a; color: #fff; cursor: pointer; }\n.fp__add[disabled] { opacity: .5; cursor: not-allowed; }\n.fp__link { color: inherit; }\n.fsb { display: block; padding: 1rem; border-radius: 8px; background: rgba(127,127,127,.1); }\n.fsb__msg { margin: 0 0 .6rem; font-size: .95rem; }\n.fsb__track { height: 8px; border-radius: 99px; background: rgba(127,127,127,.25); overflow: hidden; }\n.fsb__fill { height: 100%; background: #e0592a; transition: width .4s ease; }\n.fsb.is-complete .fsb__fill { background: #2f8f5b; }\n@media (max-width: 749px) { .fp__grid { grid-template-columns: 1fr; gap: 2rem; } .fp__grid--reverse .fp__media { order: 0; } }\n@media (prefers-reduced-motion: reduce) { .fsb__fill { transition: none; } }\n"}, {"name": "templates/index.json", "body": "{\n  \"sections\": {\n    \"featured_product\": {\n      \"type\": \"featured-product\",\n      \"blocks\": {\n        \"title\": { \"type\": \"title\" },\n        \"price\": { \"type\": \"price\", \"settings\": { \"sale_label\": \"Launch price\" } },\n        \"text\": { \"type\": \"text\", \"settings\": { \"text\": \"<p>Gooseneck pour, 1 \u00b0C temperature hold, and a matte steel body that lives on the counter.<\/p>\" } },\n        \"variant_picker\": { \"type\": \"variant_picker\" },\n        \"quantity\": { \"type\": \"quantity\" },\n        \"buy_buttons\": { \"type\": \"buy_buttons\", \"settings\": { \"show_dynamic_checkout\": true } },\n        \"shipping_bar\": { \"type\": \"shipping_bar\", \"settings\": { \"threshold\": 150 } }\n      },\n      \"block_order\": [\"title\", \"price\", \"text\", \"variant_picker\", \"quantity\", \"buy_buttons\", \"shipping_bar\"],\n      \"settings\": {\n        \"product\": \"field-kettle\",\n        \"media_position\": \"left\",\n        \"color_scheme\": \"light\",\n        \"padding_top\": 48,\n        \"padding_bottom\": 48\n      }\n    }\n  },\n  \"order\": [\"featured_product\"]\n}\n"}]</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const money=c=>'$'+(c/100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const finishes=[{n:'Matte black',c:'#1d1f1e',h:'#3a3d3b'},{n:'Brushed steel',c:'#b9bfbd',h:'#e4e8e6'},{n:'Sage',c:'#8fa58c',h:'#b7c9b3'}];
+const caps=['0.9 L','1.2 L'];
+const variants=[];let vid=4100;
+finishes.forEach(f=>caps.forEach((c,i)=>variants.push({id:vid++,options:[f.n,c],price:i?14900:12900,compare_at_price:i?17900:15900,available:!(f.n==='Sage'&&c==='1.2 L')})));
+let sel=['Matte black','0.9 L'];
+let cart={items:[{id:9001,title:'Paper filters, 100 pack',variant:'',price:1800,quantity:1}]};
+let threshold=15000;
+
+const kettle=f=>`<svg viewBox="0 0 400 360" role="img" aria-label="Field Kettle in ${f.n}">
+<ellipse cx="200" cy="330" rx="150" ry="16" fill="rgba(0,0,0,.18)"/>
+<rect x="70" y="300" width="260" height="26" rx="10" fill="#2a2c2b"/><rect x="180" y="306" width="40" height="6" rx="3" fill="${'#e0592a'}"/>
+<path d="M110 300 L120 150 Q122 120 150 118 L250 118 Q278 120 280 150 L290 300 Z" fill="${f.c}"/>
+<path d="M135 290 L143 160 Q145 138 165 136 L175 136 L166 290 Z" fill="${f.h}" opacity=".55"/>
+<path d="M118 200 C 60 200, 40 150, 20 105 L 34 98 C 56 140, 74 178, 118 178" fill="${f.c}"/>
+<path d="M280 160 C 345 160, 350 260, 285 268" fill="none" stroke="#2a2c2b" stroke-width="18" stroke-linecap="round"/>
+<rect x="150" y="100" width="100" height="22" rx="8" fill="${f.c}"/><circle cx="200" cy="92" r="12" fill="#2a2c2b"/>
+</svg>`;
+
+const variant=()=>variants.find(v=>v.options.every((o,i)=>o===sel[i]));
+function log(t){$('log').textContent=t}
+
+function renderOpts(){
+  $('opt0').innerHTML='<legend>Finish <span>· '+sel[0]+'</span></legend>'+finishes.map((f,i)=>`<input type="radio" name="o0" id="o0${i}" value="${f.n}" ${sel[0]===f.n?'checked':''}><label for="o0${i}"><span class="dot" style="background:${f.c}"></span>${f.n}</label>`).join('');
+  $('opt1').innerHTML='<legend>Capacity <span>· '+sel[1]+'</span></legend>'+caps.map((c,i)=>{const v=variants.find(x=>x.options[0]===sel[0]&&x.options[1]===c);return `<input type="radio" name="o1" id="o1${i}" value="${c}" ${sel[1]===c?'checked':''}><label for="o1${i}" class="${v.available?'':'na'}">${c}</label>`}).join('');
+}
+function renderVariant(){
+  const v=variant(),f=finishes.find(x=>x.n===sel[0]);
+  $('media').innerHTML=kettle(f);
+  $('price').innerHTML=`<span>${money(v.price)}</span><s>${money(v.compare_at_price)}</s><span class="badge">Launch price</span>`;
+  $('add').disabled=!v.available;$('add').textContent=v.available?'Add to cart':'Sold out';
+  renderOpts();
+}
+function total(){return cart.items.reduce((s,i)=>s+i.price*i.quantity,0)}
+function renderBar(){
+  const t=total(),rem=Math.max(threshold-t,0),pct=Math.min(100,Math.round(t/threshold*100));
+  const msg=rem?`You're ${money(rem)} away from free shipping`:`You've unlocked free shipping`;
+  [['fsb','fsbMsg','fill'],['fsb2','fsbMsg2','fill2']].forEach(([b,m,f])=>{$(m).textContent=msg;$(f).style.width=pct+'%';$(b).classList.toggle('done',!rem)});
+  $('track').setAttribute('aria-valuenow',pct);
+  $('topbar').textContent='Free shipping on orders over '+money(threshold).replace('.00','');
+}
+function renderCart(){
+  $('count').textContent=cart.items.reduce((s,i)=>s+i.quantity,0);
+  $('lines').innerHTML=cart.items.map((i,k)=>`<li><div>${i.title}<small>${i.variant}${i.variant?' · ':''}Qty ${i.quantity}</small><button class="rm" type="button" data-k="${k}">Remove</button></div><b>${money(i.price*i.quantity)}</b></li>`).join('')||'<li>Your cart is empty</li>';
+  $('sub').textContent=money(total());
+  renderBar();
+}
+function openCart(o){$('cart').classList.toggle('open',o);$('cart').setAttribute('aria-hidden',!o)}
+
+document.addEventListener('change',e=>{
+  if(e.target.name==='o0'){sel[0]=e.target.value;if(!variant().available)sel[1]=caps.find(c=>variants.find(v=>v.options[0]===sel[0]&&v.options[1]===c).available);renderVariant()}
+  if(e.target.name==='o1'){sel[1]=e.target.value;renderVariant()}
+});
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();const v=variant();if(!v.available)return;
+  const q=Math.max(1,Math.min(9,parseInt($('qty').value)||1));
+  log(`POST /cart/add.js  { id: ${v.id}, quantity: ${q} }  →  200\nGET  /cart.js  →  dispatch 'cart:updated'`);
+  const ex=cart.items.find(i=>i.id===v.id);
+  ex?ex.quantity+=q:cart.items.push({id:v.id,title:'The Field Kettle',variant:v.options.join(' / '),price:v.price,quantity:q});
+  $('add').textContent='Added';setTimeout(()=>{$('add').textContent='Add to cart'},1200);
+  renderCart();setTimeout(()=>openCart(true),250);
+});
+$('lines').addEventListener('click',e=>{const k=e.target.dataset.k;if(k===undefined)return;const it=cart.items[k];log(`POST /cart/change.js  { id: ${it.id}, quantity: 0 }  →  200`);cart.items.splice(k,1);renderCart()});
+$('openCart').addEventListener('click',()=>openCart(true));
+$('closeCart').addEventListener('click',()=>openCart(false));
+$('checkout').addEventListener('click',()=>log('In a live store this goes to /checkout. Disabled in the preview.'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')openCart(false)});
+$('scheme').addEventListener('change',e=>{$('fp').className=$('fp').className.replace(/s-\w+/,'s-'+e.target.value)});
+$('pos').addEventListener('change',e=>$('fp').classList.toggle('rev',e.target.value==='right'));
+$('thr').addEventListener('input',e=>{const v=parseFloat(e.target.value);if(v>0){threshold=Math.round(v*100);renderBar()}});
+
+const files=JSON.parse($('files').textContent);
+let cur=0;
+function showFile(i){cur=i;$('codeView').textContent=files[i].body;[...$('tabs').children].forEach((b,k)=>b.setAttribute('aria-selected',k===i))}
+$('tabs').innerHTML=files.map((f,i)=>`<button type="button" role="tab" data-i="${i}">${f.name}</button>`).join('');
+$('tabs').addEventListener('click',e=>{if(e.target.dataset.i)showFile(+e.target.dataset.i)});
+$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(files[cur].body);$('cp').textContent='Copied'}catch(_){$('cp').textContent='Select and copy'}setTimeout(()=>{$('cp').textContent='Copy'},1500)});
+showFile(0);renderVariant();renderCart();
+}
+</script>
+</body>
+</html>

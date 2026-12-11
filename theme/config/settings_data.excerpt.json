@@ -1,0 +1,33 @@
+{
+  "_note": "Theme settings changed in config/settings_data.json (current)",
+  "color_palette": {
+    "background": "#ffffff",
+    "foreground": "#14110f",
+    "color1": "#1f3d2b",
+    "color2": "#e3e6e2"
+  },
+  "type_heading_font": "archivo_n7",
+  "type_accent_font": "archivo_n7",
+  "type_subheading_font": "inter_n6",
+  "type_size_paragraph": "16",
+  "palette_primary_button_background": "#e0592a",
+  "palette_primary_button_border": "#e0592a",
+  "palette_primary_button_text": "#ffffff",
+  "palette_secondary_button_text": "#1f3d2b",
+  "palette_secondary_button_border": "#1f3d2b",
+  "button_border_radius_primary": 6,
+  "button_border_radius_secondary": 6,
+  "badge_sale_background_color": "#e0592a",
+  "badge_sale_text_color": "#ffffff",
+  "palette_selected_variant_background": "#1f3d2b",
+  "palette_selected_variant_border": "#1f3d2b",
+  "palette_selected_variant_text": "#ffffff",
+  "variant_button_radius": 99,
+  "card_corner_radius": 8,
+  "product_corner_radius": 8,
+  "announcement_bar": {
+    "text": "Free shipping on orders over $150",
+    "background_color": "#1f3d2b",
+    "text_color": "#ffffff"
+  }
+}

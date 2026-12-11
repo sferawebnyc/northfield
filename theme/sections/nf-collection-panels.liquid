@@ -1,0 +1,53 @@
+{{ 'nf-journal.css' | asset_url | stylesheet_tag }}
+<div class="nfj-panels">
+  <div class="nfj-wrap">
+    <div class="nfj-panels__head">
+      <h2 class="nfj-h2">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.link_label != blank -%}
+        <a class="nfj-link" href="{{ routes.all_products_collection_url }}">{{ section.settings.link_label | escape }}</a>
+      {%- endif -%}
+    </div>
+    <div class="nfj-panels__grid">
+      {%- for block in section.blocks -%}
+        {%- assign c = block.settings.collection -%}
+        {%- assign img = block.settings.image | default: c.image -%}
+        <a class="nfj-panel" href="{{ c.url | default: '#' }}" style="--p-bg: {{ block.settings.background }}; --p-ink: {{ block.settings.text_color }};" {{ block.shopify_attributes }}>
+          <div class="nfj-panel__text">
+            <h3 class="nfj-panel__title">{{ c.title | default: 'Collection' | escape }}</h3>
+            <p class="nfj-panel__meta">{{ c.products_count | default: 0 }} {% if c.products_count == 1 %}item{% else %}items{% endif %}</p>
+          </div>
+          <div class="nfj-panel__img">
+            {%- if img -%}
+              {{ img | image_url: width: 800 | image_tag: widths: '300, 500, 800', sizes: '(min-width: 990px) 30vw, 50vw', loading: 'lazy', alt: c.title }}
+            {%- else -%}
+              {{ 'collection-1' | placeholder_svg_tag }}
+            {%- endif -%}
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Collection panels",
+  "class": "nfj-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop the field kit" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "See everything" }
+  ],
+  "blocks": [
+    {
+      "type": "panel", "name": "Collection panel",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Defaults to the collection image" },
+        { "type": "color", "id": "background", "label": "Background", "default": "#1f3d2b" },
+        { "type": "color", "id": "text_color", "label": "Text", "default": "#ffffff" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [ { "name": "Collection panels", "blocks": [ { "type": "panel" }, { "type": "panel" }, { "type": "panel" } ] } ]
+}
+{% endschema %}
